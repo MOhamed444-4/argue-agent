@@ -21,8 +21,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="antialiased bg-surface-0 text-ink-1 min-h-screen">
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
+      <body
+        className="antialiased bg-surface-0 text-ink-1 min-h-screen"
+        suppressHydrationWarning
+      >
         <Providers>{children}</Providers>
       </body>
     </html>

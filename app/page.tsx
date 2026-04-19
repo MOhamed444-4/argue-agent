@@ -1,11 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { AgentPanel } from '@/AgentPanel'
-import { DebateStream } from '@/DebateStream'
-import { ScorePanel } from '@/ScorePanel'
-import { MissionReport } from '@/MissionReport'
-import { useMissionStream } from '@/useMissionStream'
+import { AgentPanel } from '@/components/mission/AgentPanel'
+import { DebateStream } from '@/components/mission/DebateStream'
+import { ScorePanel } from '@/components/mission/ScorePanel'
+import { MissionReport } from '@/components/mission/MissionReport'
+import { useMissionStream } from '@/hooks/useMissionStream'
 import { useMissionStore } from '@/store/missionStore'
 
 export default function HomePage() {

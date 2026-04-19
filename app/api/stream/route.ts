@@ -3,6 +3,16 @@ import { orchestrateMission } from '@/lib/orchestrator'
 import { classifyDomain } from '@/lib/agents/classifier'
 
 export async function POST(req: Request) {
+  if (!process.env.ANTHROPIC_API_KEY?.trim()) {
+    return NextResponse.json(
+      {
+        error:
+          'ANTHROPIC_API_KEY is not set. Add it to .env.local (see .env.example) and restart the dev server.',
+      },
+      { status: 503 }
+    )
+  }
+
   try {
     const body = await req.json()
     const problem = String(body?.problem ?? '').trim()

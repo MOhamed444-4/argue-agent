@@ -66,7 +66,7 @@ export function useMissionStream() {
             if (!raw || raw === '[DONE]') continue
 
             try {
-              const chunk = JSON.parse(raw) as StreamChunk & { type: string }
+              const chunk = JSON.parse(raw) as StreamChunk
               if (chunk.type === 'stream_done') break
               processStreamChunk(chunk)
             } catch {

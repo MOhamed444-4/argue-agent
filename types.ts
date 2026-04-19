@@ -97,3 +97,5 @@ export type StreamChunk =
   | { type: 'round_done'; round: number; scores: RoundScore }
   | { type: 'mission_complete'; report: MissionReport }
   | { type: 'error'; error: string }
+  /** SSE sentinel from `/api/stream`; not passed to `processStreamChunk` */
+  | { type: 'stream_done' }
